@@ -1,0 +1,5 @@
+# 群友本机生成的东西，不进仓库
+avatar.png
+config.jsonc.orig
+*.bak.*
+*.tar.gz
