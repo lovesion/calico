@@ -98,6 +98,7 @@ cp ~/.config/fastfetch/config-arch.jsonc ~/.config/fastfetch/config.jsonc
 - **对齐**：所有条目的 `keyWidth` 是 15，键名里补了空格让 `│ ├` 前缀对齐；改键名时保持宽度一致就不歪
 - **方框宽度**：`custom` 模块里 `┌─── Hardware ───┐` 这类字符串要手改，一行 62 个字符左右；改完记得上下框一起改
 - **内存 / Swap / 磁盘的进度条**：显示格式是 `百分比 [柱状条] 总容量`，格式串分别在对应模块的 `format` 里（`{percentage} {percentage-bar} {total}`，磁盘用 `{size-percentage} {size-percentage-bar} {size-total}`）。柱状条来自全局 `display.bar`：`width` 是条长（24），`char.elapsed/total` 是 `━` / `─`（填充段实线、剩余段细线），`color.total` 用 `light_black` 让剩余段变暗。`display.percent.width: 3` 把百分比右对齐（` 89%` / `  7%` / `100%` 同宽），这样百分比、进度条、总容量三列在 RAM / Swap / Disk 之间严格对齐。每个模块的 `percent.type` 里带 `bar` 才出条，带 `num-color` 百分比按占用率变色，带 `bar-monochrome` 时整条按当前状态取色（绿 → 黄 → 红），去掉它则是段内渐变
+- **磁盘只显示根分区**：`disk` 模块里 `folders` 固定为 `/`。想同时看别的分区就复制一份模块，改 `folders` 和 `key`（中间的行用 `│ ├`、最后一行才用 `│ └`），不要把多个分区都塞进同一个 `└` 模块，否则树的结尾会被画断
 - **模块增减**：直接删/加 `modules` 数组里的条目，顺序即从上往下的顺序
 - **色卡**：最后那个 `colors` 模块把 `symbol` 设成 `circle`，`paddingLeft: 3` 是为了和上面的缩进对齐
 
