@@ -41,6 +41,7 @@ Software / Desktop / Uptime / 色卡` 分成四组，每组用灰色方框框起
 | `config.jsonc` | 主配置，logo 用 `~/.config/fastfetch/avatar.png`（圆形头像） |
 | `config-arch.jsonc` | 同款布局，logo 换成内置 Arch 图标，没有头像图片时也能用 |
 | `avatar-circle.py` | 把 `~/.face`（或指定图片）裁成圆形、四角透明，输出 `avatar.png` |
+| `distro-icon.sh` | 读 `/etc/os-release` 输出对应发行版的 Nerd Font 图标（`nf-linux-*`），匹配不到退回通用 `nf-dev-linux` |
 | `install.sh` | 一键安装到 `~/.config/fastfetch/`，自动备份你原来的配置 |
 
 包里**不含**头像原图，自己用自己的照片生成。
@@ -71,6 +72,7 @@ tar -xzf fastfetch-share.tar.gz && cd fastfetch-share
 1. 复制配置到 `${XDG_CONFIG_HOME:-~/.config}/fastfetch/`
 2. 原来就有 `config.jsonc` 的话先备份成 `config.jsonc.bak.<时间戳>`
 3. 头像版会调 `avatar-circle.py` 生成 `avatar.png`；`~/.face` 不存在或缺 Pillow 时自动退回 Arch logo 版
+4. 用 `distro-icon.sh` 按发行版自动替换 OS 行的图标（CachyOS → `nf-linux-cachyos`，认不出就用 `nf-dev-linux`）
 
 ## 手动安装
 
@@ -99,6 +101,7 @@ cp ~/.config/fastfetch/config-arch.jsonc ~/.config/fastfetch/config.jsonc
 - **方框宽度**：`custom` 模块里 `┌─── Hardware ───┐` 这类字符串要手改，一行 62 个字符左右；改完记得上下框一起改
 - **内存 / Swap / 磁盘的进度条**：显示格式是 `百分比 [柱状条] 总容量`，格式串分别在对应模块的 `format` 里（`{percentage} {percentage-bar} {total}`，磁盘用 `{size-percentage} {size-percentage-bar} {size-total}`）。柱状条来自全局 `display.bar`：`width` 是条长（24），`char.elapsed/total` 是 `━` / `─`（填充段实线、剩余段细线），`color.total` 用 `light_black` 让剩余段变暗。`display.percent.width: 3` 把百分比右对齐（` 89%` / `  7%` / `100%` 同宽），这样百分比、进度条、总容量三列在 RAM / Swap / Disk 之间严格对齐。每个模块的 `percent.type` 里带 `bar` 才出条，带 `num-color` 百分比按占用率变色，带 `bar-monochrome` 时整条按当前状态取色（绿 → 黄 → 红），去掉它则是段内渐变
 - **磁盘只显示根分区**：`disk` 模块里 `folders` 固定为 `/`。想同时看别的分区就复制一份模块，改 `folders` 和 `key`（中间的行用 `│ ├`、最后一行才用 `│ └`），不要把多个分区都塞进同一个 `└` 模块，否则树的结尾会被画断
+- **OS 图标**：`os` 模块的 `key` 是 `{icon} OS`，图标放在 `keyIcon` 里。`install.sh` 会用 `distro-icon.sh` 按发行版自动换成 `nf-linux-*`；想手动改就编辑 `keyIcon`（CachyOS `\uf385`、通用 Linux `\ue712`），新发行版加到 `distro-icon.sh` 的 `lookup()` 里即可
 - **模块增减**：直接删/加 `modules` 数组里的条目，顺序即从上往下的顺序
 - **色卡**：最后那个 `colors` 模块把 `symbol` 设成 `circle`，`paddingLeft: 3` 是为了和上面的缩进对齐
 

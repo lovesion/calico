@@ -60,6 +60,17 @@ else
   fi
 fi
 
+if [[ -x "$SRC/distro-icon.sh" ]]; then
+  os_icon="$("$SRC/distro-icon.sh")"
+  for f in "$DEST/config.jsonc" "$DEST/config-arch.jsonc"; do
+    [[ -f "$f" ]] && sed -i "s|\"keyIcon\": \"[^\"]*\"|\"keyIcon\": \"$os_icon\"|" "$f"
+  done
+  os_id="$(sed -n 's/^ID=//p' /etc/os-release 2>/dev/null | tr -d '"' | head -n1)"
+  ok "OS 行图标已按发行版匹配（${os_id:-unknown}）"
+else
+  warn "找不到 distro-icon.sh，OS 行保持通用 Linux 图标"
+fi
+
 echo
 echo "现在运行 fastfetch 看效果。"
 echo "  切换 logo：cp $DEST/config-arch.jsonc $DEST/config.jsonc   （Arch logo）"

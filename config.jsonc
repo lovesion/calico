@@ -67,7 +67,7 @@
         },
         {
             "type": "swap",
-            "key": "│ ├ Swap  ",
+            "key": "│ ├󰿢 Swap  ",
             "keyColor": "green",
             "keyWidth": 15,
             "percent": {
@@ -97,7 +97,8 @@
         },
         {
             "type": "os",
-            "key": "│  OS     ",
+            "key": "│ {icon} OS     ",
+            "keyIcon": "",
             "keyColor": "yellow",
             "keyWidth": 15
         },
@@ -109,13 +110,13 @@
         },
         {
             "type": "bios",
-            "key": "│ ├ BIOS   ",
+            "key": "│ ├󰚗 BIOS   ",
             "keyColor": "yellow",
             "keyWidth": 15
         },
         {
             "type": "packages",
-            "key": "│ ├󰏖 Pkgs   ",
+            "key": "│ ├ Pkgs   ",
             "keyColor": "yellow",
             "keyWidth": 15
         },
@@ -142,7 +143,7 @@
         },
         {
             "type": "lm",
-            "key": "│ ├ LM     ",
+            "key": "│ ├ DM     ",
             "keyColor": "blue",
             "keyWidth": 15
         },
@@ -175,18 +176,18 @@
         },
         {
             "type": "command",
-            "key": "│  OS Age   ",
+            "key": "│  OS Age   ",
             "keyColor": "magenta",
             "text": "birth_install=$(stat -c %W /); current=$(date +%s); time_progression=$((current - birth_install)); days_difference=$((time_progression / 86400)); echo $days_difference days"
         },
         {
             "type": "uptime",
-            "key": "│  Uptime   ",
+            "key": "│  Uptime   ",
             "keyColor": "magenta"
         },
         {
             "type": "datetime",
-            "key": "│  DateTime ",
+            "key": "│ 󰃰 DateTime ",
             "keyColor": "magenta"
         },
         {
