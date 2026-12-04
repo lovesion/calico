@@ -8,8 +8,9 @@ Software / Desktop / Uptime / 色卡` 分成四组，每组用灰色方框框起
 │  PC     ThinkPad X1 Carbon Gen 10
 │ ├CPU    Intel Core i7-1260P (12) @ 4.70 GHz
 │ ├GPU    Intel Iris Xe Graphics
-│ ├RAM    7.61 GiB / 15.32 GiB (50%)
-│ └Disk   213.42 GiB / 476.94 GiB (45%)
+│ ├RAM    50% [━━━━━━━━━━━━────────────] 15.32 GiB
+│ ├Swap    3% [━───────────────────────] 8.00 GiB
+│ └Disk   45% [━━━━━━━━━━───────────────] 476.94 GiB
 └────────────────────────────────────────────────────────────┘
 ┌───────────────────────── Software ─────────────────────────┐
 │  OS     Arch Linux x86_64
@@ -96,6 +97,7 @@ cp ~/.config/fastfetch/config-arch.jsonc ~/.config/fastfetch/config.jsonc
 - **分组颜色**：每组 `keyColor` 依次是 `green`（硬件）/ `yellow`（软件）/ `blue`（桌面）/ `magenta`（时间）
 - **对齐**：所有条目的 `keyWidth` 是 15，键名里补了空格让 `│ ├` 前缀对齐；改键名时保持宽度一致就不歪
 - **方框宽度**：`custom` 模块里 `┌─── Hardware ───┐` 这类字符串要手改，一行 62 个字符左右；改完记得上下框一起改
+- **内存 / Swap / 磁盘的进度条**：显示格式是 `百分比 [柱状条] 总容量`，格式串分别在对应模块的 `format` 里（`{percentage} {percentage-bar} {total}`，磁盘用 `{size-percentage} {size-percentage-bar} {size-total}`）。柱状条来自全局 `display.bar`：`width` 是条长（24），`char.elapsed/total` 是 `━` / `─`（填充段实线、剩余段细线），`color.total` 用 `light_black` 让剩余段变暗。`display.percent.width: 3` 把百分比右对齐（` 89%` / `  7%` / `100%` 同宽），这样百分比、进度条、总容量三列在 RAM / Swap / Disk 之间严格对齐。每个模块的 `percent.type` 里带 `bar` 才出条，带 `num-color` 百分比按占用率变色，带 `bar-monochrome` 时整条按当前状态取色（绿 → 黄 → 红），去掉它则是段内渐变
 - **模块增减**：直接删/加 `modules` 数组里的条目，顺序即从上往下的顺序
 - **色卡**：最后那个 `colors` 模块把 `symbol` 设成 `circle`，`paddingLeft: 3` 是为了和上面的缩进对齐
 

@@ -9,7 +9,24 @@
         }
     },
     "display": {
-        "separator": " "
+        "separator": " ",
+        "percent": {
+            "width": 3
+        },
+        "bar": {
+            "border": {
+                "left": "[",
+                "right": "]"
+            },
+            "char": {
+                "elapsed": "━",
+                "total": "─"
+            },
+            "color": {
+                "total": "light_black"
+            },
+            "width": 24
+        }
     },
     "modules": [
         "break",
@@ -38,15 +55,33 @@
         },
         {
             "type": "memory",
-            "key": "│ ├ RAM   ",
+            "key": "│ ├ RAM   ",
             "keyColor": "green",
-            "keyWidth": 15
+            "keyWidth": 15,
+            "percent": {
+                "type": ["num", "num-color", "bar", "bar-monochrome"]
+            },
+            "format": "{percentage} {percentage-bar} {total}"
+        },
+        {
+            "type": "swap",
+            "key": "│ ├ Swap  ",
+            "keyColor": "green",
+            "keyWidth": 15,
+            "percent": {
+                "type": ["num", "num-color", "bar", "bar-monochrome"]
+            },
+            "format": "{percentage} {percentage-bar} {total}"
         },
         {
             "type": "disk",
             "key": "│ └ Disk  ",
             "keyColor": "green",
-            "keyWidth": 15
+            "keyWidth": 15,
+            "percent": {
+                "type": ["num", "num-color", "bar", "bar-monochrome"]
+            },
+            "format": "{size-percentage} {size-percentage-bar} {size-total}"
         },
         {
             "type": "custom",
