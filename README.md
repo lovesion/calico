@@ -59,7 +59,36 @@ Software / Desktop / Uptime / 色卡` 分成四组，每组用灰色方框框起
 sudo pacman -S fastfetch ttf-jetbrains-mono-nerd python-pillow
 ```
 
-## 安装
+## 从 pacman 源安装（Arch / CachyOS）
+
+包发布在自建源 [aur.mismiaow.icu](https://aur.mismiaow.icu/)（个人仓库，不是官方 AUR），源码和签名二进制两条路都有。
+
+二进制（推荐，不用装构建工具）：
+
+```bash
+curl -O https://aur.mismiaow.icu/mismiaow.gpg
+sudo pacman-key --add mismiaow.gpg
+sudo pacman-key --lsign-key F22055A5A2C852DF
+
+# /etc/pacman.conf 追加：
+# [mismiaow]
+# SigLevel = Required DatabaseOptional
+# Server = https://aur.mismiaow.icu/x86_64
+
+sudo pacman -Sy
+sudo pacman -S calico
+calico-install          # 装到 ~/.config/fastfetch；--arch 用 Arch logo
+```
+
+源码（AUR 风格，clone 下来自己编）：
+
+```bash
+git clone https://aur.mismiaow.icu/calico.git
+cd calico
+makepkg -si
+```
+
+## 从 tarball 安装
 
 ```bash
 tar -xzf calico-1.0.0.tar.gz && cd calico-1.0.0
