@@ -1,4 +1,4 @@
-# fastfetch 方案（圆头像 + 分块方框）
+# calico — fastfetch 主题（圆头像 + 分块方框）
 
 一个偏「仪表盘」风格的 fastfetch 配置：左边是圆形头像（kitty 图形协议），右边信息按 `Hardware /
 Software / Desktop / Uptime / 色卡` 分成四组，每组用灰色方框框起来，靠 Nerd Font 图标做层级。
@@ -62,7 +62,7 @@ sudo pacman -S fastfetch ttf-jetbrains-mono-nerd python-pillow
 ## 安装
 
 ```bash
-tar -xzf fastfetch-share.tar.gz && cd fastfetch-share
+tar -xzf calico-1.0.0.tar.gz && cd calico-1.0.0
 ./install.sh          # 头像版：自动用 ~/.face 生成圆形头像
 ./install.sh --arch   # Arch logo 版：不需要任何图片
 ```
