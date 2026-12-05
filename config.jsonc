@@ -53,7 +53,8 @@
             "type": "gpu",
             "key": "│ ├ GPU   ",
             "keyColor": "green",
-            "keyWidth": 15
+            "keyWidth": 15,
+            "format": "{vendor} {name}{?frequency} @ {frequency}{/frequency}"
         },
         {
             "type": "memory",

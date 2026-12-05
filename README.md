@@ -91,7 +91,7 @@ makepkg -si
 ## 从 tarball 安装
 
 ```bash
-tar -xzf calico-1.0.0.tar.gz && cd calico-1.0.0
+tar -xzf calico-1.0.1.tar.gz && cd calico-1.0.1
 ./install.sh          # 头像版：自动用 ~/.face 生成圆形头像
 ./install.sh --arch   # Arch logo 版：不需要任何图片
 ```
