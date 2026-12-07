@@ -1,3 +1,5 @@
+[简体中文](README.md) · [English](README.en.md)
+
 # calico — fastfetch 主题（圆头像 + 分块方框）
 
 一个偏「仪表盘」风格的 fastfetch 配置：左边是圆形头像（kitty 图形协议），右边信息按 `Hardware /
